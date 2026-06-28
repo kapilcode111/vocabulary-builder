@@ -217,11 +217,11 @@ def update_streak(progress):
     last = progress.get("last_date")
     if last == today:
         return
-    from datetime import datetime, timedelta
+    from datetime import timedelta
     yesterday = str(date.today() - timedelta(days=1))
     if last == yesterday:
         progress["streak"] = progress.get("streak", 0) + 1
-    elif last != today:
+    else:
         progress["streak"] = 1
     progress["last_date"] = today
 
